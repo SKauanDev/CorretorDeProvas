@@ -1,0 +1,129 @@
+﻿<Window x:Class="CorretorDeProvas.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CorriJá - Corretor de Provas" Height="500" Width="800">
+    <Grid>
+        <TabControl x:Name="MainTabControl">
+
+            <!-- Aba do Cadastro do Gabarito -->
+            <TabItem Header="Cadastro do Gabarito">
+                <Grid Margin="10">
+                    <StackPanel>
+                        <TextBlock Text="Gabarito" FontSize="20" FontWeight="Bold" Foreground="#6A0DAD" Margin="0,0,0,10"/>
+
+                        <StackPanel Orientation="Horizontal">
+                            <TextBox x:Name="txtNumeroQuestao" Width="60" ToolTip="Nº da Questão"/>
+                            <TextBox x:Name="txtResposta" Width="50" ToolTip="Resposta (A-E)" Margin="10,0,0,0"/>
+                            <Button x:Name="BtnAdicionarQuestao" Content="Adicionar" Click="BtnAdicionarQuestao_Click" Width="100" Margin="10,0,0,0"/>
+                            <TextBlock Text="Valor da Prova:" Margin="30,0,10,0"/>
+                            <TextBox x:Name="txtValorTotalProva" Width="30" ToolTip="Nota (5-100)" />
+                        </StackPanel>
+
+                        <ListView x:Name="lstGabarito" Height="200" Background="White">
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding NumeroQuestao}" Width="50"/>
+                                        <TextBlock Text="{Binding RespostaCorreta}" Width="50"/>
+                                        <Button Content="Remover" Click="BtnRemoverQuestao_Click" Tag="{Binding NumeroQuestao}" 
+                                                Background="Red" Foreground="White" Width="80"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+
+                        <Button x:Name="BtnExportarGabarito" Content="Exportar Gabarito" Click="BtnExportarGabarito_Click" Background="DarkGreen" Foreground="White" Padding="10"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- Aba de Importação -->
+            <TabItem Header="Importar Respostas">
+                <Grid Margin="10">
+                    <StackPanel>
+                        <TextBlock Text="Importar Respostas dos Alunos" FontSize="20" FontWeight="Bold" Foreground="#6A0DAD" Margin="0,0,0,10"/>
+
+                        <Button x:Name="BtnImportar" Content="Importar Planilha" Click="BtnImportar_Click" Width="150" Margin="0,10,0,10"/>
+
+                        <ListView x:Name="lstAlunos" Height="200" Margin="0,10,0,10">
+                            <ListView.View>
+                                <GridView>
+                                    <GridViewColumn Header="Nome do Aluno" DisplayMemberBinding="{Binding Nome}" Width="200"/>
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- Aba de Correção -->
+            <TabItem Header="Correção">
+                <Grid Margin="10">
+                    <StackPanel>
+                        <TextBlock Text="Correção" FontSize="20" FontWeight="Bold" Foreground="#6A0DAD" Margin="0,0,0,10"/>
+
+                        <Button x:Name="BtnCorrigir" Content="Corrigir Prova" Click="BtnCorrigir_Click" Width="150" Margin="0,10,0,10"/>
+
+                        <ListView x:Name="lstResultados" Height="200" Margin="0,10,0,10">
+                            <ListView.View>
+                                <GridView>
+                                    <GridViewColumn Header="Aluno" DisplayMemberBinding="{Binding Nome}" Width="200"/>
+                                    <GridViewColumn Header="Nota" DisplayMemberBinding="{Binding Nota}" Width="100"/>
+                                    <GridViewColumn Header="Questões">
+                                        <GridViewColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <ItemsControl ItemsSource="{Binding Questoes}">
+                                                    <ItemsControl.ItemsPanel>
+                                                        <ItemsPanelTemplate>
+                                                            <StackPanel Orientation="Horizontal"/>
+                                                        </ItemsPanelTemplate>
+                                                    </ItemsControl.ItemsPanel>
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Border Background="{Binding Cor}" Padding="5" Margin="2">
+                                                                <TextBlock Text="{Binding TextoQuestao}" Foreground="Black"/>
+                                                            </Border>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </DataTemplate>
+                                        </GridViewColumn.CellTemplate>
+                                    </GridViewColumn>
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- Aba do Histórico de Correções -->
+            <TabItem Header="Histórico de Correções">
+                <Grid Margin="10">
+                    <StackPanel>
+                        <TextBlock Text="Histórico de Correções" FontSize="20" FontWeight="Bold" Foreground="#6A0DAD" Margin="0,0,0,10"/>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <TextBlock Text="Data da Correção:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                            <DatePicker x:Name="dtpDataCorrecao" SelectedDateChanged="dtpDataCorrecao_SelectedDateChanged"/>
+
+                            <TextBlock Text="Horário:" VerticalAlignment="Center" Margin="10,0,5,0"/>
+                            <ComboBox x:Name="cmbHoraCorrecao" Width="100"/>
+                        </StackPanel>
+
+                        <ListView x:Name="lstHistoricoCorrecoes" Height="200" Background="White">
+                            <ListView.View>
+                                <GridView>
+                                    <GridViewColumn Header="Aluno" DisplayMemberBinding="{Binding Nome}" Width="200"/>
+                                    <GridViewColumn Header="Nota" DisplayMemberBinding="{Binding NotaTotal}" Width="100"/>
+                                    <GridViewColumn Header="Data da Correção" DisplayMemberBinding="{Binding Questoes[0].Data}" Width="150"/>
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
+                        <Button x:Name="BtnExportarHistorico" Content="Exportar Histórico" Click="BtnHistorico_Click" Background="DarkGreen" Foreground="White" Padding="10" Margin="10,0,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Window>
